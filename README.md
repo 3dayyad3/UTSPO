@@ -54,11 +54,11 @@ Jalankan perintah berikut untuk membuat image dari Dockerfile.
 2. Jalankan Container dengan Volume:
 Karena aplikasi menggunakan database SQLite (Stateful), kita wajib me-mount folder db agar data tidak hilang saat container mati.
    ```bash
-   docker run -d --name app-toko -p 3000:3000 -e PORT=3000 -v "${PWD}/db:/app/db" toko-buku:v1
+   docker run --name app-toko -p 3000:3000 -e PORT=3000 -v "${PWD}/db:/app/db" toko-buku:v1
 3. Akses Aplikasi:
 Buka browser dan akses.
    ```bash
-   http://localhost:3000
+   http://localhost:3000.
 
 ---
 
@@ -73,7 +73,10 @@ Berikut adalah langkah-langkah untuk mengunggah (push) dan mengunduh (pull) imag
    docker tag toko-buku:v1 [USERNAME_DOCKERHUB]/toko-buku:v1
 3. Push image ke registry:
    ```bash
-   docker push [USERNAME_DOCKERHUB]/toko-buku:v1
+   docker push [USERNAME_DOCKERHUB]/toko-buku:
+4. Pull image dari registry:
+   ```bash
+   docker pull [USERNAME_DOCKERHUB]/toko-buku:v1
 
 ---
 
